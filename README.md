@@ -1,6 +1,6 @@
-# Wingman Onboarding Page
+# Personal Agent Onboarding Page
 
-This is the client-facing onboarding page for your Wingman agent business. After a
+This is the client-facing onboarding page for your personal agent business. After a
 buyer pays, you send them here. On this one page they connect their apps (Gmail,
 Slack, Notion, whatever they use) by clicking "Connect" and signing in. Each app they
 connect gets wired to their personal agent automatically, so the first time they
