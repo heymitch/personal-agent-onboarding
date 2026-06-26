@@ -1,5 +1,5 @@
 {
-  "name": "wingman-onboarding",
+  "name": "personal-agent-onboarding",
   "version": "0.1.0",
   "private": true,
   "description": "Post-payment connect-on-page onboarding: pick your apps, OAuth each via Composio Connect Links, agent comes online fully wired.",
