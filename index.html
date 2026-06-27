@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Get your Personal Agent — Onboarding</title>
+  <title>Get your Personal Agent: Onboarding</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500..900&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -111,7 +111,7 @@
     <section id="s-slack">
       <div class="eyebrow"><span class="dot"></span> Step 1 · Connect Slack</div>
       <h1>Add your<br>Personal Agent to Slack</h1>
-      <p class="sub">Your agent lives where you work. Invite us into your Slack as an admin and we set everything up for you — you just send the invite. We handle the bots, tokens, and wiring.</p>
+      <p class="sub">Your agent lives where you work. Invite us into your Slack as an admin and we set everything up for you. You just send the invite. We handle the bots, tokens, and wiring.</p>
       <div class="panel">
         <h3>Invite us</h3>
         <!-- EDIT THIS: replace with YOUR ops email (the address buyers invite into their Slack). -->
@@ -210,7 +210,7 @@
     }
     async function connect(slug){
       elErr.textContent="";
-      if(!userId){ elErr.textContent="Open this page from your personal invite link — it carries your account id."; return; }
+      if(!userId){ elErr.textContent="Open this page from your personal invite link. It carries your account id."; return; }
       try{
         const r=await fetch("/api/connect-link",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({userId,toolkit:slug})});
         const j=await r.json(); if(!r.ok)throw new Error(j.error||"failed");
@@ -226,9 +226,9 @@
 
     // ---- Step 3: tour + build bar ----
     const TOUR=[
-      {n:"AgentMail",t:"Its own inbox",d:"Your agent has a real email address — it sends, receives, and replies for you, and reaches out first."},
-      {n:"Heartbeat",t:"Proactive, not reactive",d:"Every 30 minutes it quietly checks what needs you — and only pings when something actually does."},
-      {n:"Sifu",t:"Teaches itself",d:"Show it a workflow once. Sifu turns it into a reusable skill — no code, no prompts to re-type."},
+      {n:"AgentMail",t:"Its own inbox",d:"Your agent has a real email address. It sends, receives, and replies for you, and reaches out first."},
+      {n:"Heartbeat",t:"Proactive, not reactive",d:"Every 30 minutes it quietly checks what needs you, and only pings when something actually does."},
+      {n:"Sifu",t:"Teaches itself",d:"Show it a workflow once. Sifu turns it into a reusable skill, no code, no prompts to re-type."},
       {n:"Myrmidocs",t:"Knows your business",d:"A structured knowledge base so your agent understands your people, projects, and how you work."},
     ];
     let tourStarted=false;
@@ -251,7 +251,7 @@
     (async()=>{
       try{const r=await fetch("/api/toolkits");const j=await r.json();all=j.toolkits||[];}
       catch(e){elErr.textContent="Couldn't load the app catalog: "+e.message;}
-      if(!userId)elErr.textContent="Missing ?user= — this page opens from your invite / purchase link.";
+      if(!userId)elErr.textContent="Missing ?user= in the address. This page opens from your invite / purchase link.";
       renderGrid(); if(userId)pollConns();
     })();
     renderSteps(); go(0);

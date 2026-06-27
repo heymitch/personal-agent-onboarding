@@ -1,6 +1,6 @@
 /** GET -> { toolkits: [{slug,name,logo,category,tools}, ...] }. The full
  *  connectable catalog (managed-OAuth apps, with Composio-hosted logos). Cached
- *  hard at the edge — the catalog is effectively static. */
+ *  hard at the edge (the catalog is effectively static). */
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { listToolkits } from "../lib/composio.js";
 
